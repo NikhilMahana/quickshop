@@ -1,0 +1,154 @@
+{
+  "network": "monad-testnet",
+  "caip2": "eip155:10143",
+  "identityRegistry": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+  "reputationRegistry": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+  "updatedAt": "2026-12-19T00:19:45.110Z",
+  "profiles": [
+    {
+      "role": "agent",
+      "label": "Wa1 (agent)",
+      "name": "QuickShop Commerce Agent",
+      "description": "Human-first commerce agent on Monad. Discovers via Shopify UCP, settles directly via x402 v2 with deterministic guardrails, returns 60% USDC cashback, and builds ERC-8004 reputation.",
+      "walletAddress": "0x74882c29b00c0b427D2f901adA897DcCa850b219",
+      "capabilities": [
+        "x402-checkout",
+        "x402-payments",
+        "commerce-orchestration",
+        "guardrail-aware-spend",
+        "offer-matching",
+        "cashback-vault"
+      ],
+      "agentId": 1810,
+      "agentURI": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5hbWUiOiJNaWRuaWdodCBDb21tZXJjZSBBZ2VudCIsImRlc2NyaXB0aW9uIjoiSHVtYW4tZmlyc3QgY29tbWVyY2UgYWdlbnQgb24gTW9uYWQuIEV4ZWN1dGVzIFJhaW4gc2NvcGVkIHB1cmNoYXNlcywgcmVjZWl2ZXMgeDQwMiBtZXJjaGFudCByZXdhcmRzLCBhbmQgYnVpbGRzIEVSQy04MDA0IHJlcHV0YXRpb24uIiwic2VydmljZXMiOlt7Im5hbWUiOiJjb21tZXJjZS1vcmNoZXN0cmF0b3IiLCJlbmRwb2ludCI6ImxvY2FsOi8vbWlkbmlnaHR4NDAyL2FnZW50In0seyJuYW1lIjoicmFpbi1leGVjdXRpb24iLCJlbmRwb2ludCI6ImxvY2FsOi8vbWlkbmlnaHR4NDAyL3JhaW4ifSx7Im5hbWUiOiJ4NDAyLXJlY2VpdmUiLCJlbmRwb2ludCI6ImVpcDE1NToxMDE0MzoweDc0ODgyYzI5YjAwYzBiNDI3RDJmOTAxYWRBODk3RGNDYTg1MGIyMTkifV0sInJlZ2lzdHJhdGlvbnMiOlt7ImFnZW50SWQiOjE4MTAsImFnZW50UmVnaXN0cnkiOiJlaXAxNTU6MTAxNDM6MHg4MDA0QTgxOEJGQjkxMjIzM2M0OTE4NzFiM2Q4NGM4OUE0OTRCRDllIn1dLCJzdXBwb3J0ZWRUcnVzdCI6WyJyZXB1dGF0aW9uIl0sIng0MDJTdXBwb3J0Ijp0cnVlLCJjYXBhYmlsaXRpZXMiOlsicmFpbi1zY29wZWQtY2FyZHMiLCJ4NDAyLXBheW1lbnRzIiwiY29tbWVyY2Utb3JjaGVzdHJhdGlvbiIsImd1YXJkcmFpbC1hd2FyZS1zcGVuZCIsIm9mZmVyLW1hdGNoaW5nIl0sIndhbGxldEFkZHJlc3MiOiIweDc0ODgyYzI5YjAwYzBiNDI3RDJmOTAxYWRBODk3RGNDYTg1MGIyMTkiLCJyb2xlIjoiY29tbWVyY2UtYWdlbnQifQ==",
+      "registerTxHash": "0xb3cb444e0215301295f463f319d33c8eb60139d3ec75dc9a214f7502f162d7bf",
+      "registeredAt": "2026-08-08T23:55:52.404Z",
+      "historyRefs": [
+        {
+          "id": "reg-0xb3cb444e0215301295f463f319d33c8eb60139d3ec75dc9a214f7502f162d7bf",
+          "kind": "erc8004-register",
+          "title": "Registered on ERC-8004 as agent #1810",
+          "timestamp": "2026-08-08T23:55:52.405Z",
+          "txHash": "0xb3cb444e0215301295f463f319d33c8eb60139d3ec75dc9a214f7502f162d7bf",
+          "meta": {
+            "registry": "eip155:10143:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+          }
+        }
+      ]
+    },
+    {
+      "role": "merchant1",
+      "label": "Wm1 (merchant 1)",
+      "name": "Merchant Wm1 — Scholar Systems",
+      "description": "Demo merchant wallet for laptop shared-value offers. Settles and pays incentives via x402 on Monad.",
+      "walletAddress": "0x9997E385078F995E03db9F615035DfBf9192315f",
+      "capabilities": [
+        "merchant-payout",
+        "x402-payments",
+        "usdc-settlement"
+      ],
+      "agentId": 1811,
+      "agentURI": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5hbWUiOiJNZXJjaGFudCBXbTEg4oCUIFNjaG9sYXIgU3lzdGVtcyIsImRlc2NyaXB0aW9uIjoiRGVtbyBtZXJjaGFudCB3YWxsZXQgZm9yIGxhcHRvcCBzaGFyZWQtdmFsdWUgb2ZmZXJzLiBQYXlzIGFnZW50IHJld2FyZHMgdmlhIHg0MDIgb24gTW9uYWQuIiwic2VydmljZXMiOlt7Im5hbWUiOiJtZXJjaGFudC1vZmZlciIsImVuZHBvaW50IjoibG9jYWw6Ly9taWRuaWdodHg0MDIvbWVyY2hhbnQvbWVyY2hhbnQxIn0seyJuYW1lIjoieDQwMi1wYXkiLCJlbmRwb2ludCI6ImVpcDE1NToxMDE0MzoweDk5OTdFMzg1MDc4Rjk5NUUwM2RiOUY2MTUwMzVEZkJmOTE5MjMxNWYifV0sInJlZ2lzdHJhdGlvbnMiOlt7ImFnZW50SWQiOjE4MTEsImFnZW50UmVnaXN0cnkiOiJlaXAxNTU6MTAxNDM6MHg4MDA0QTgxOEJGQjkxMjIzM2M0OTE4NzFiM2Q4NGM4OUE0OTRCRDllIn1dLCJzdXBwb3J0ZWRUcnVzdCI6WyJyZXB1dGF0aW9uIl0sIng0MDJTdXBwb3J0Ijp0cnVlLCJjYXBhYmlsaXRpZXMiOlsibWVyY2hhbnQtcGF5b3V0IiwieDQwMi1wYXltZW50cyIsInVzZGMtc2V0dGxlbWVudCJdLCJ3YWxsZXRBZGRyZXNzIjoiMHg5OTk3RTM4NTA3OEY5OTVFMDNkYjlGNjE1MDM1RGZCZjkxOTIzMTVmIiwicm9sZSI6Im1lcmNoYW50In0=",
+      "registerTxHash": "0x11bb1f7d6f7f68a38289b97ead0c19ab987196ecda9deac7560d58aca3a2b359",
+      "registeredAt": "2026-08-08T23:55:59.770Z",
+      "historyRefs": [
+        {
+          "id": "reg-0x11bb1f7d6f7f68a38289b97ead0c19ab987196ecda9deac7560d58aca3a2b359",
+          "kind": "erc8004-register",
+          "title": "Registered on ERC-8004 as agent #1811",
+          "timestamp": "2026-08-08T23:55:59.772Z",
+          "txHash": "0x11bb1f7d6f7f68a38289b97ead0c19ab987196ecda9deac7560d58aca3a2b359",
+          "meta": {
+            "registry": "eip155:10143:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+          }
+        }
+      ]
+    },
+    {
+      "role": "merchant2",
+      "label": "Wm2 (merchant 2)",
+      "name": "Merchant Wm2 — Degree Devices",
+      "description": "Demo merchant wallet for human-first laptop offers with zero or low agent commission.",
+      "walletAddress": "0x0726E4e0A21C94DBA2FC509f07f4675817C54FbF",
+      "capabilities": [
+        "merchant-payout",
+        "x402-payments",
+        "usdc-settlement"
+      ],
+      "agentId": 1813,
+      "agentURI": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5hbWUiOiJNZXJjaGFudCBXbTIg4oCUIERlZ3JlZSBEZXZpY2VzIiwiZGVzY3JpcHRpb24iOiJEZW1vIG1lcmNoYW50IHdhbGxldCBmb3IgaHVtYW4tZmlyc3QgbGFwdG9wIG9mZmVycyB3aXRoIHplcm8gb3IgbG93IGFnZW50IGNvbW1pc3Npb24uIiwic2VydmljZXMiOlt7Im5hbWUiOiJtZXJjaGFudC1vZmZlciIsImVuZHBvaW50IjoibG9jYWw6Ly9taWRuaWdodHg0MDIvbWVyY2hhbnQvbWVyY2hhbnQyIn0seyJuYW1lIjoieDQwMi1wYXkiLCJlbmRwb2ludCI6ImVpcDE1NToxMDE0MzoweDA3MjZFNGUwQTIxQzk0REJBMkZDNTA5ZjA3ZjQ2NzU4MTdDNTRGYkYifV0sInJlZ2lzdHJhdGlvbnMiOltdLCJzdXBwb3J0ZWRUcnVzdCI6WyJyZXB1dGF0aW9uIl0sIng0MDJTdXBwb3J0Ijp0cnVlLCJjYXBhYmlsaXRpZXMiOlsibWVyY2hhbnQtcGF5b3V0IiwieDQwMi1wYXltZW50cyIsInVzZGMtc2V0dGxlbWVudCJdLCJ3YWxsZXRBZGRyZXNzIjoiMHgwNzI2RTRlMEEyMUM5NERCQTJGQzUwOWYwN2Y0Njc1ODE3QzU0RmJGIiwicm9sZSI6Im1lcmNoYW50In0=",
+      "registerTxHash": "0x71a9496c08813b601573030fe6e42e3fd03a1fdd34b5fd8847b5fa21a75024c7",
+      "registeredAt": "2026-08-08T23:57:43.029Z",
+      "historyRefs": [
+        {
+          "id": "reg-0x71a9496c08813b601573030fe6e42e3fd03a1fdd34b5fd8847b5fa21a75024c7",
+          "kind": "erc8004-register",
+          "title": "Registered on ERC-8004 as agent #1813",
+          "timestamp": "2026-08-08T23:57:43.029Z",
+          "txHash": "0x71a9496c08813b601573030fe6e42e3fd03a1fdd34b5fd8847b5fa21a75024c7",
+          "meta": {
+            "registry": "eip155:10143:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+          }
+        }
+      ]
+    },
+    {
+      "role": "merchant3",
+      "label": "Wm3 (merchant 3)",
+      "name": "Merchant Wm3 — Union Square Stay",
+      "description": "Demo hotel merchant wallet (MCC 7011) for overnight booking scenarios.",
+      "walletAddress": "0xabaD31FC86F6D1213Db4D2C181E52A5436ecAe8a",
+      "capabilities": [
+        "merchant-payout",
+        "x402-payments",
+        "usdc-settlement"
+      ],
+      "agentId": 1812,
+      "agentURI": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5hbWUiOiJNZXJjaGFudCBXbTMg4oCUIFVuaW9uIFNxdWFyZSBTdGF5IiwiZGVzY3JpcHRpb24iOiJEZW1vIGhvdGVsIG1lcmNoYW50IHdhbGxldCAoTUNDIDcwMTEpIGZvciBvdmVybmlnaHQgYm9va2luZyBzY2VuYXJpb3MuIiwic2VydmljZXMiOlt7Im5hbWUiOiJtZXJjaGFudC1vZmZlciIsImVuZHBvaW50IjoibG9jYWw6Ly9taWRuaWdodHg0MDIvbWVyY2hhbnQvbWVyY2hhbnQzIn0seyJuYW1lIjoieDQwMi1wYXkiLCJlbmRwb2ludCI6ImVpcDE1NToxMDE0MzoweGFiYUQzMUZDODZGNkQxMjEzRGI0RDJDMTgxRTUyQTU0MzZlY0FlOGEifV0sInJlZ2lzdHJhdGlvbnMiOlt7ImFnZW50SWQiOjE4MTIsImFnZW50UmVnaXN0cnkiOiJlaXAxNTU6MTAxNDM6MHg4MDA0QTgxOEJGQjkxMjIzM2M0OTE4NzFiM2Q4NGM4OUE0OTRCRDllIn1dLCJzdXBwb3J0ZWRUcnVzdCI6WyJyZXB1dGF0aW9uIl0sIng0MDJTdXBwb3J0Ijp0cnVlLCJjYXBhYmlsaXRpZXMiOlsibWVyY2hhbnQtcGF5b3V0IiwieDQwMi1wYXltZW50cyIsInVzZGMtc2V0dGxlbWVudCJdLCJ3YWxsZXRBZGRyZXNzIjoiMHhhYmFEMzFGQzg2RjZEMTIxM0RiNEQyQzE4MUU1MkE1NDM2ZWNBZThhIiwicm9sZSI6Im1lcmNoYW50In0=",
+      "registerTxHash": "0x66e7949ed81964fafa6388b380790bc681424c0c232712ce9d79fbfd2280cb4e",
+      "registeredAt": "2026-08-08T23:56:34.880Z",
+      "historyRefs": [
+        {
+          "id": "reg-0x66e7949ed81964fafa6388b380790bc681424c0c232712ce9d79fbfd2280cb4e",
+          "kind": "erc8004-register",
+          "title": "Registered on ERC-8004 as agent #1812",
+          "timestamp": "2026-08-08T23:56:34.881Z",
+          "txHash": "0x66e7949ed81964fafa6388b380790bc681424c0c232712ce9d79fbfd2280cb4e",
+          "meta": {
+            "registry": "eip155:10143:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+          }
+        }
+      ]
+    },
+    {
+      "role": "merchant4",
+      "label": "Wm4 (merchant 4)",
+      "name": "Merchant Wm4 — Edge Gear",
+      "description": "Demo merchant wallet for denial / budget-violation scenarios.",
+      "walletAddress": "0x872d2d0435b87dF3f23e5375fA63bAdFD15667e5",
+      "capabilities": [
+        "merchant-payout",
+        "x402-payments",
+        "usdc-settlement"
+      ],
+      "agentId": 1814,
+      "agentURI": "data:application/json;base64,eyJ0eXBlIjoiaHR0cHM6Ly9laXBzLmV0aGVyZXVtLm9yZy9FSVBTL2VpcC04MDA0I3JlZ2lzdHJhdGlvbi12MSIsIm5hbWUiOiJNZXJjaGFudCBXbTQg4oCUIEVkZ2UgR2VhciIsImRlc2NyaXB0aW9uIjoiRGVtbyBtZXJjaGFudCB3YWxsZXQgZm9yIGRlbmlhbCAvIGJ1ZGdldC12aW9sYXRpb24gc2NlbmFyaW9zLiIsInNlcnZpY2VzIjpbeyJuYW1lIjoibWVyY2hhbnQtb2ZmZXIiLCJlbmRwb2ludCI6ImxvY2FsOi8vbWlkbmlnaHR4NDAyL21lcmNoYW50L21lcmNoYW50NCJ9LHsibmFtZSI6Ing0MDItcGF5IiwiZW5kcG9pbnQiOiJlaXAxNTU6MTAxNDM6MHg4NzJkMmQwNDM1Yjg3ZEYzZjIzZTUzNzVmQTYzYkFkRkQxNTY2N2U1In1dLCJyZWdpc3RyYXRpb25zIjpbXSwic3VwcG9ydGVkVHJ1c3QiOlsicmVwdXRhdGlvbiJdLCJ4NDAyU3VwcG9ydCI6dHJ1ZSwiY2FwYWJpbGl0aWVzIjpbIm1lcmNoYW50LXBheW91dCIsIng0MDItcGF5bWVudHMiLCJ1c2RjLXNldHRsZW1lbnQiXSwid2FsbGV0QWRkcmVzcyI6IjB4ODcyZDJkMDQzNWI4N2RGM2YyM2U1Mzc1ZkE2M2JBZEZEMTU2NjdlNSIsInJvbGUiOiJtZXJjaGFudCJ9",
+      "registerTxHash": "0xd85942d5689b410b4df78cceccbef83cbec28fc2098468c2b6c2b5f554c13547",
+      "registeredAt": "2026-08-08T23:57:43.083Z",
+      "historyRefs": [
+        {
+          "id": "reg-0xd85942d5689b410b4df78cceccbef83cbec28fc2098468c2b6c2b5f554c13547",
+          "kind": "erc8004-register",
+          "title": "Registered on ERC-8004 as agent #1814",
+          "timestamp": "2026-08-08T23:57:43.083Z",
+          "txHash": "0xd85942d5689b410b4df78cceccbef83cbec28fc2098468c2b6c2b5f554c13547",
+          "meta": {
+            "registry": "eip155:10143:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+          }
+        }
+      ]
+    }
+  ],
+  "note": "ERC-8004 identity on Monad testnet. x402 facilitator is separate (payment rail).",
+  "x402FacilitatorHint": "https://x402-facilitator.molandak.org"
+}

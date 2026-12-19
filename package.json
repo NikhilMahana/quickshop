@@ -1,0 +1,44 @@
+{
+  "name": "quickshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Human-first agentic commerce using Shopify UCP, direct x402 v2 settlement with deterministic guardrails, on-chain USDC cashback, and ERC-8004 reputation on Monad.",
+  "scripts": {
+    "demo": "tsx cli/serve-demo.ts",
+    "start": "tsx cli/serve-demo.ts",
+    "app": "tsx cli/serve-app.ts",
+    "ui": "tsx cli/serve-ui.ts",
+    "ui:phase4": "tsx cli/serve-phase4.ts",
+    "wallets": "tsx cli/wallets.ts",
+    "phase3": "tsx cli/phase3.ts",
+    "phase3:verify": "tsx cli/phase3-verify.ts",
+    "phase5": "tsx cli/phase5.ts",
+    "phase6": "tsx cli/phase6.ts",
+    "phase7": "tsx cli/phase7.ts",
+    "phase8": "tsx cli/phase8.ts",
+    "phase9": "tsx cli/phase9.ts",
+    "cashback:compile": "tsx scripts/compile-cashback.ts",
+    "cashback:deploy": "npm run cashback:compile && tsx scripts/deploy-cashback.ts",
+    "phase9:compile": "tsx scripts/compile-phase9.ts",
+    "phase9:deploy": "npm run phase9:compile && tsx scripts/deploy-phase9.ts",
+    "test": "vitest run",
+    "test:unit": "node --import tsx --test src/app/server.test.ts src/capacity/capacity.test.ts src/cashback/redeem.test.ts src/economics/economics.test.ts src/hardening/hardening.test.ts src/onchain/phase9.test.ts src/orchestrator/orchestrator.test.ts src/phases/phase2/phase2.test.ts src/receipts/receipts.test.ts src/reputation/reputation.test.ts src/x402/x402.test.ts tests/phase4/intent.test.ts tests/phase4/phase4.test.ts tests/phase4/ucp.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "solc": "^0.8.30",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.6"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "tsx": "^4.20.3",
+    "viem": "^2.58.0",
+    "zod": "^4.4.3"
+  },
+  "overrides": {
+    "tmp": "0.2.7"
+  }
+}

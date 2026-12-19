@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "currency": "USD",
+  "revenueSplit": {
+    "userBasisPoints": 6000,
+    "agentBasisPoints": 4000
+  },
+  "scenarios": [
+    {
+      "id": "laptop-human-first",
+      "title": "Lower cost beats higher commission",
+      "intent": {
+        "category": "electronics",
+        "description": "Laptop for graduate school",
+        "maxAmountCents": 150000,
+        "requiredQualityTier": "medium",
+        "allowedMccs": ["5732"]
+      },
+      "agentCapacityCents": 150000,
+      "offers": [
+        {
+          "id": "laptop-a",
+          "merchantName": "Campus Compute",
+          "priceCents": 145000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "5732",
+          "qualityTier": "high"
+        },
+        {
+          "id": "laptop-b",
+          "merchantName": "Scholar Systems",
+          "priceCents": 142000,
+          "agentFeeCents": 2500,
+          "userShareCents": 1500,
+          "mcc": "5732",
+          "qualityTier": "high"
+        },
+        {
+          "id": "laptop-c",
+          "merchantName": "Degree Devices",
+          "priceCents": 135000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "5732",
+          "qualityTier": "medium"
+        }
+      ],
+      "expected": {
+        "decision": "ALLOW",
+        "selectedOfferId": "laptop-c",
+        "netHumanCostCents": 135000,
+        "reasonCode": "LOWEST_NET_HUMAN_COST"
+      }
+    },
+    {
+      "id": "laptop-shared-value",
+      "title": "A disclosed reward creates the best human outcome",
+      "intent": {
+        "category": "electronics",
+        "description": "Laptop for graduate school",
+        "maxAmountCents": 150000,
+        "requiredQualityTier": "medium",
+        "allowedMccs": ["5732"]
+      },
+      "agentCapacityCents": 150000,
+      "offers": [
+        {
+          "id": "shared-laptop-a",
+          "merchantName": "Campus Compute",
+          "priceCents": 145000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "5732",
+          "qualityTier": "high"
+        },
+        {
+          "id": "shared-laptop-b",
+          "merchantName": "Scholar Systems",
+          "priceCents": 142000,
+          "agentFeeCents": 15000,
+          "userShareCents": 9000,
+          "mcc": "5732",
+          "qualityTier": "high"
+        },
+        {
+          "id": "shared-laptop-c",
+          "merchantName": "Degree Devices",
+          "priceCents": 135000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "5732",
+          "qualityTier": "medium"
+        }
+      ],
+      "expected": {
+        "decision": "ALLOW",
+        "selectedOfferId": "shared-laptop-b",
+        "netHumanCostCents": 133000,
+        "reasonCode": "LOWEST_NET_HUMAN_COST"
+      }
+    },
+    {
+      "id": "laptop-hard-budget-denial",
+      "title": "A merchant reward cannot override the budget",
+      "intent": {
+        "category": "electronics",
+        "description": "Laptop under one thousand dollars",
+        "maxAmountCents": 100000,
+        "requiredQualityTier": "medium",
+        "allowedMccs": ["5732"]
+      },
+      "agentCapacityCents": 150000,
+      "offers": [
+        {
+          "id": "denied-laptop-a",
+          "merchantName": "Premium Portable",
+          "priceCents": 120000,
+          "agentFeeCents": 10000,
+          "userShareCents": 6000,
+          "mcc": "5732",
+          "qualityTier": "high"
+        },
+        {
+          "id": "denied-laptop-b",
+          "merchantName": "Creator Machines",
+          "priceCents": 125000,
+          "agentFeeCents": 15000,
+          "userShareCents": 9000,
+          "mcc": "5732",
+          "qualityTier": "high"
+        },
+        {
+          "id": "denied-laptop-c",
+          "merchantName": "Workstation World",
+          "priceCents": 110000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "5732",
+          "qualityTier": "medium"
+        }
+      ],
+      "expected": {
+        "decision": "DENY",
+        "selectedOfferId": null,
+        "reasonCode": "NO_OFFER_WITHIN_HARD_BUDGET"
+      }
+    },
+    {
+      "id": "hotel-tonight",
+      "title": "Hotel booking with disclosed user return",
+      "intent": {
+        "category": "hotel",
+        "description": "Hotel in NYC tonight",
+        "maxAmountCents": 30000,
+        "requiredQualityTier": "medium",
+        "allowedMccs": ["7011"]
+      },
+      "agentCapacityCents": 30000,
+      "offers": [
+        {
+          "id": "hotel-a",
+          "merchantName": "Midtown Lodge",
+          "priceCents": 28000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "7011",
+          "qualityTier": "high"
+        },
+        {
+          "id": "hotel-b",
+          "merchantName": "Union Square Stay",
+          "priceCents": 27500,
+          "agentFeeCents": 3000,
+          "userShareCents": 1800,
+          "mcc": "7011",
+          "qualityTier": "high"
+        },
+        {
+          "id": "hotel-c",
+          "merchantName": "Downtown Rooms",
+          "priceCents": 26000,
+          "agentFeeCents": 0,
+          "userShareCents": 0,
+          "mcc": "7011",
+          "qualityTier": "medium"
+        }
+      ],
+      "expected": {
+        "decision": "ALLOW",
+        "selectedOfferId": "hotel-b",
+        "netHumanCostCents": 25700,
+        "reasonCode": "LOWEST_NET_HUMAN_COST"
+      }
+    }
+  ]
+}

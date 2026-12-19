@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickShop · Transaction Workspace</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong>QuickShop</strong>
+        <span>x402 Transaction Workspace</span>
+      </div>
+      <div class="status"><span class="pulse"></span> Demo adapters · Agent #1810</div>
+    </header>
+    <main>
+      <aside>
+        <p class="eyebrow">Transaction stages</p>
+        <nav id="stages" aria-label="Transaction stages"></nav>
+      </aside>
+      <section class="workspace">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Scenario</p>
+            <h1 id="headline">Ready to run</h1>
+          </div>
+          <div class="segmented" role="group" aria-label="Demo scenario">
+            <button data-scenario="success" class="active">Success</button>
+            <button data-scenario="denial">Hard denial</button>
+          </div>
+          <button id="run" class="primary">Run transaction</button>
+        </div>
+        <div class="summary" id="summary">
+          <div><span>Status</span><strong>WAITING</strong></div>
+          <div><span>Intent</span><strong>Laptop under $100</strong></div>
+          <div><span>Mode</span><strong>DEMO</strong></div>
+        </div>
+        <section class="stage-detail" aria-live="polite">
+          <div class="detail-head">
+            <span id="detail-number">01</span>
+            <div><p class="eyebrow" id="detail-id">IDENTITY</p><h2 id="detail-title">Agent identity</h2></div>
+          </div>
+          <p id="detail-copy">Run a scenario to inspect every decision and evidence reference.</p>
+          <pre id="evidence">{}</pre>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

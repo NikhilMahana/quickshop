@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuickShop · Shopify UCP Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=bid10" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <p class="header-title">QuickShop · Discovery</p>
+        <p class="header-sub">Shopify UCP discovery</p>
+      </div>
+      <div class="header-right">
+        Live catalog search<br />
+        Human-first ranking · x402 v2 checkout<br />
+        <a href="http://localhost:5173">Phase 3 identity → :5173</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <form class="panel search" id="form">
+        <div class="panel-head">
+          <div class="panel-icon">S</div>
+          <div class="panel-meta">
+            <div class="panel-name">Search</div>
+            <div class="panel-sub">product intent + address</div>
+          </div>
+        </div>
+        <div class="form-body">
+          <label>
+            Order / intent
+            <textarea
+              id="prompt"
+              rows="3"
+              placeholder="I want to order coffee packs under $50"
+              required
+            ></textarea>
+          </label>
+          <label>
+            Ship to (city, state, ZIP, country)
+            <input
+              id="address"
+              type="text"
+              placeholder="San Francisco, CA 94103, US"
+              value="San Francisco, CA 94103, US"
+            />
+          </label>
+          <div class="actions">
+            <button type="submit" id="go">Discover</button>
+            <span class="hint" id="status"></span>
+          </div>
+        </div>
+      </form>
+
+      <section class="meta-bar" id="meta" hidden></section>
+      <section class="results" id="results"></section>
+    </main>
+
+    <script src="/app.js?v=bid10" type="module"></script>
+  </body>
+</html>

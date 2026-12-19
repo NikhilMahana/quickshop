@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuickShop: Human-First Agentic Commerce with Shopify UCP, x402 v2, and ERC-8004</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.48in 0.48in 0.5in 0.48in;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 8.6pt;
+      line-height: 1.29;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+    }
+    .paper-header {
+      text-align: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1.4px solid #0f172a;
+    }
+    h1 {
+      font-size: 15pt;
+      line-height: 1.18;
+      margin: 0 0 4px 0;
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .authors {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-size: 8.8pt;
+      color: #334155;
+      margin: 0;
+    }
+    .authors strong { color: #0f172a; }
+    .abstract-box {
+      background: #f8fafc;
+      border: 0.75px solid #cbd5e1;
+      border-left: 3px solid #047857;
+      padding: 6px 9px;
+      margin-bottom: 9px;
+      font-size: 8.05pt;
+      line-height: 1.28;
+    }
+    .abstract-box strong.label {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      text-transform: uppercase;
+      font-size: 7.4pt;
+      letter-spacing: 0.06em;
+      color: #047857;
+      margin-right: 4px;
+    }
+    .columns {
+      column-count: 2;
+      column-gap: 0.22in;
+      text-align: justify;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-size: 9.2pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+      border-bottom: 0.75px solid #94a3b8;
+      padding-bottom: 2px;
+      margin: 9px 0 4px 0;
+      break-after: avoid;
+      text-align: left;
+    }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 8.3pt;
+      color: #047857;
+      margin: 6px 0 2px 0;
+      break-after: avoid;
+      text-align: left;
+    }
+    p { margin: 0 0 4.5px 0; }
+    ul, ol {
+      margin: 2px 0 5px 0;
+      padding-left: 14px;
+    }
+    li { margin-bottom: 2px; }
+    code {
+      font-family: "Menlo", "SF Mono", monospace;
+      font-size: 7.4pt;
+      background: #f1f5f9;
+      padding: 0 2px;
+      border-radius: 2px;
+      color: #0f172a;
+    }
+    .eq {
+      text-align: center;
+      font-family: "Georgia", serif;
+      font-style: italic;
+      font-size: 8.2pt;
+      background: #f8fafc;
+      border: 0.6px solid #e2e8f0;
+      border-radius: 3px;
+      padding: 3px 6px;
+      margin: 4px 0;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 7.1pt;
+      line-height: 1.22;
+      margin: 5px 0 6px 0;
+      break-inside: avoid;
+      text-align: left;
+    }
+    th {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 600;
+      padding: 3px 4.5px;
+      border: 0.5px solid #0f172a;
+    }
+    td {
+      padding: 2.8px 4.5px;
+      border: 0.5px solid #cbd5e1;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .badge-pass {
+      color: #047857;
+      font-weight: 700;
+    }
+    .diagram-wrap {
+      column-span: all;
+      margin: 6px 0 8px 0;
+      padding: 6px 8px 5px 8px;
+      border: 0.75px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .fig-cap {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 7.3pt;
+      color: #475569;
+      text-align: center;
+      margin-top: 3px;
+    }
+    .refs {
+      font-size: 7.3pt;
+      line-height: 1.24;
+      padding-left: 14px;
+      margin-top: 3px;
+      text-align: left;
+    }
+    .refs li { margin-bottom: 2.1px; }
+    .refs a { color: #0369a1; text-decoration: none; }
+    .metrics-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 5px 0;
+      break-inside: avoid;
+    }
+    .metric-card {
+      flex: 1;
+      background: #ecfdf5;
+      border: 0.6px solid #6ee7b7;
+      border-radius: 3px;
+      padding: 3.5px 4px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .metric-card .val {
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.1;
+    }
+    .metric-card .lbl {
+      font-size: 6.4pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #047857;
+    }
+  </style>
+</head>
+<body>
+  <header class="paper-header">
+    <h1>QuickShop: Human-First Agentic Commerce with Shopify UCP, Direct x402 v2 Settlement, and ERC-8004 Reputation</h1>
+    <p class="authors"><strong>Nikhil Mahana</strong> · New York University · Technical Project Paper · December 2026</p>
+  </header>
+
+  <div class="abstract-box">
+    <strong class="label">Abstract</strong>
+    Autonomous shopping agents suffer from two structural failures: <em>economic misalignment</em>, where merchant commissions bias recommendations away from buyer welfare, and <em>payment-rail mismatch</em>, where virtual credit cards impose custodial collateral pools, opaque clearing, and buffered authorization ceilings (e.g., 1.2× multipliers). We present <strong>QuickShop</strong>, a human-first commerce agent that completely removes virtual credit cards (Rain) and unifies discovery, guardrails, settlement, cashback, and trust on open standards. QuickShop discovers live offers via <strong>Shopify's Universal Commerce Protocol (UCP)</strong>, ranks eligible items strictly by <strong>Net Human Cost</strong> under a conserved 60/40 incentive split, enforces multi-provider signed guardrails before executing real <strong>HTTP <code>402 Payment Required</code> (x402 v2)</strong> settlements using <strong>EIP-3009</strong> USDC authorizations on <strong>Monad Testnet (<code>eip155:10143</code>)</strong>, distributes cashback through a refactored non-custodial <strong><code>CashbackCreditVault.sol</code> v2</strong> contract, and anchors privacy-safe outcome hashes to <strong>ERC-8004</strong> registries. Verification passes <strong>99/99 automated tests</strong> with zero TypeScript errors and a clean <code>solc 0.8.39</code> build (4,062 bytes).
+  </div>
+
+  <!-- Full-width clean SVG Architecture Diagram -->
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 760 88" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Helvetica Neue, Arial, sans-serif">
+      <defs>
+        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 7 4 L 0 7 z" fill="#475569"/>
+        </marker>
+      </defs>
+      <!-- Stage boxes -->
+      <rect x="4" y="14" width="80" height="44" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+      <text x="44" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">1. Identity</text>
+      <text x="44" y="43" text-anchor="middle" font-size="6.8" fill="#475569">ERC-8004 #1810</text>
+      <text x="44" y="52" text-anchor="middle" font-size="6.5" fill="#64748b">Monad Testnet</text>
+
+      <line x1="84" y1="36" x2="98" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="99" y="14" width="76" height="44" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+      <text x="137" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">2. Intent</text>
+      <text x="137" y="43" text-anchor="middle" font-size="6.8" fill="#475569">Query, Ship-To</text>
+      <text x="137" y="52" text-anchor="middle" font-size="6.5" fill="#64748b">Hard Budget H</text>
+
+      <line x1="175" y1="36" x2="189" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="190" y="14" width="84" height="44" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+      <text x="232" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">3. Offers</text>
+      <text x="232" y="43" text-anchor="middle" font-size="6.8" fill="#475569">Shopify UCP MCP</text>
+      <text x="232" y="52" text-anchor="middle" font-size="6.5" fill="#64748b">≤3% Bid · NHC</text>
+
+      <line x1="274" y1="36" x2="288" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="289" y="14" width="86" height="44" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+      <text x="332" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">4. Guardrails</text>
+      <text x="332" y="43" text-anchor="middle" font-size="6.8" fill="#92400e">Signed Policy</text>
+      <text x="332" y="52" text-anchor="middle" font-size="6.5" fill="#a16207">MCC · 0% Pad</text>
+
+      <line x1="375" y1="36" x2="389" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="390" y="14" width="84" height="44" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+      <text x="432" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">5. Auth</text>
+      <text x="432" y="43" text-anchor="middle" font-size="6.8" fill="#92400e">Capacity Tier</text>
+      <text x="432" y="52" text-anchor="middle" font-size="6.5" fill="#a16207">$100/$250/$500</text>
+
+      <line x1="474" y1="36" x2="488" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="489" y="14" width="88" height="44" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.4"/>
+      <text x="533" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">6. x402 v2</text>
+      <text x="533" y="43" text-anchor="middle" font-size="6.8" fill="#065f46">HTTP 402 → Sign</text>
+      <text x="533" y="52" text-anchor="middle" font-size="6.5" fill="#047857">EIP-3009 USDC</text>
+
+      <line x1="577" y1="36" x2="591" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="592" y="14" width="79" height="44" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.2"/>
+      <text x="631.5" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#065f46">7. Payout</text>
+      <text x="631.5" y="43" text-anchor="middle" font-size="6.8" fill="#065f46">Vault 60/40</text>
+      <text x="631.5" y="52" text-anchor="middle" font-size="6.5" fill="#047857">Direct Claim</text>
+
+      <line x1="671" y1="36" x2="685" y2="36" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+
+      <rect x="686" y="14" width="70" height="44" rx="5" fill="#e0e7ff" stroke="#3730a3" stroke-width="1"/>
+      <text x="721" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#312e81">8. Rep.</text>
+      <text x="721" y="43" text-anchor="middle" font-size="6.8" fill="#3730a3">Receipt Hash</text>
+      <text x="721" y="52" text-anchor="middle" font-size="6.5" fill="#4338ca">ERC-8004</text>
+
+      <!-- Fail-closed feedback bar -->
+      <path d="M 721 58 L 721 72 L 432 72 L 432 60" fill="none" stroke="#4338ca" stroke-width="0.9" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+      <text x="577" y="81" text-anchor="middle" font-size="6.7" fill="#4338ca">Reputation-gated capacity feedback loop</text>
+
+      <path d="M 332 58 L 332 72 L 533 72" fill="none" stroke="#b91c1c" stroke-width="0.9" stroke-dasharray="2,2"/>
+      <text x="195" y="75" text-anchor="middle" font-size="6.7" fill="#b91c1c">Fail-closed invariant: DENY / FAIL at stage k blocks stages k+1…8 (zero side effects)</text>
+    </svg>
+    <div class="fig-cap"><strong>Figure 1.</strong> QuickShop's eight-stage fail-closed commerce pipeline replacing virtual credit cards (Rain) with direct HTTP 402 / x402 v2 settlement, non-custodial USDC cashback, and ERC-8004 reputation feedback.</div>
+  </div>
+
+  <div class="columns">
+    <h2>1. Problem &amp; Motivation</h2>
+    <p>As AI agents evolve from search assistants into autonomous buyers, legacy payment rails introduce friction incompatible with deterministic, verifiable agent software. Our prior baseline, <code>midnightx402</code> [8], executed purchases via <strong>Rain virtual scoped cards</strong> while settling merchant incentives in USDC on Monad and routing cashback back through custodial collateral top-ups or bridges. This hybrid architecture revealed three core defects:</p>
+    <ul>
+      <li><strong>Buffered Ceiling Drift:</strong> Virtual cards enforce a <strong>1.2× authorization ceiling</strong> above the submitted limit, forcing the workaround <code>submit = floor(H / 1.2)</code> for a hard budget <em>H</em>. Rounding error degrades exactness, especially on micropayments.</li>
+      <li><strong>Custodial Overhead:</strong> Card issuance requires pre-funded collateral contracts, RSA/AES session encryption, centralized REST idempotency, and cross-rail reconciliation to realize cashback.</li>
+      <li><strong>Opaque Settlement Proof:</strong> Processor states cannot be independently verified by smart contracts or counterparty agents to confirm budget compliance.</li>
+    </ul>
+    <p><strong>QuickShop</strong> eliminates the virtual card layer completely. By unifying checkout and incentives onto <strong>HTTP 402 / x402 v2</strong> [1, 2] with <strong>EIP-3009</strong> [3] USDC authorizations on <strong>Monad</strong> [7], the signed payment payload <em>is</em> the exact spending limit—zero padding, zero card rails, and cryptographic finality.</p>
+
+    <h2>2. Architecture &amp; Rail Migration</h2>
+    <p>Table 1 summarizes the architectural shift achieved by removing <code>src/rain/</code>, Rain environment credentials, card UI fixtures, and custodial <code>consumeForRain</code> smart contract logic in favor of pure x402 v2 settlement.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%">Dimension</th>
+          <th style="width:36%">Legacy (Rain Cards)</th>
+          <th style="width:40%">QuickShop (Pure x402 v2)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Handshake</strong></td>
+          <td>Card API collateral + PAN</td>
+          <td>HTTP <code>402</code> + <code>PAYMENT-REQUIRED</code></td>
+        </tr>
+        <tr>
+          <td><strong>Settlement</strong></td>
+          <td>Custodial card clearing</td>
+          <td>EIP-3009 USDC authorization</td>
+        </tr>
+        <tr>
+          <td><strong>Ceiling</strong></td>
+          <td><code>floor(H / 1.2)</code> buffer</td>
+          <td>Exact integer µUSDC (0% pad)</td>
+        </tr>
+        <tr>
+          <td><strong>Replay Safety</strong></td>
+          <td>REST idempotency key</td>
+          <td>32-byte nonce + time window</td>
+        </tr>
+        <tr>
+          <td><strong>Cashback</strong></td>
+          <td>Bridge / card top-up</td>
+          <td>Non-custodial <code>claimCashback()</code></td>
+        </tr>
+        <tr>
+          <td><strong>Receipt</strong></td>
+          <td><code>receipt.rain.*</code></td>
+          <td><code>receipt.settlement</code> (x402 v2)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2.1 Shopify UCP Discovery &amp; Human-First Auction</h3>
+    <p>Natural-language prompts are parsed into structured queries, shipping destinations, and hard caps via <code>parseDiscoveryIntent</code>, then queried against <strong>Shopify UCP</strong> [5] using the <strong>Model Context Protocol (MCP)</strong> [6] JSON-RPC 2.0 <code>search_catalog</code> tool. A schema-compatible fallback catalog ensures reliable classroom demos when live endpoints are unreachable, explicitly labeled <code>fallback-catalog</code> in API responses.</p>
+    <p>Eligible offers enter a merchant attention auction capped at <strong>3%</strong> of item price. Each integer-cent bid <em>B</em> is strictly conserved across user cashback and agent reward:</p>
+    <div class="eq">C<sub>user</sub> = ⌊0.60 · B⌋, &nbsp;&nbsp; R<sub>agent</sub> = B − C<sub>user</sub>, &nbsp;&nbsp; C<sub>user</sub> + R<sub>agent</sub> = B</div>
+    <p>Offers rank deterministically by minimizing <strong>Net Human Cost</strong> before relevance or agent profit:</p>
+    <div class="eq">Net Human Cost = Effective Spend − Confirmed Cashback</div>
+    <p>Pending, failed, or unverified cashback counts as <code>$0</code>. A larger merchant bid can never override a lower Net Human Cost or exceed the buyer's hard budget ceiling.</p>
+
+    <h2>3. Core Mechanisms &amp; Invariants</h2>
+    <h3>3.1 Policy Compiler &amp; Exact x402 Guardrails</h3>
+    <p>Three independent evaluators—<code>budget</code>, <code>merchant-risk</code>, and <code>domain-policy</code>—emit HMAC-signed decisions consumed once by <code>DecisionAuthenticator</code> to defeat tampering and replay. <code>compilePolicy</code> derives the tightest envelope: minimum spending cap, earliest expiry, and strict intersection of allowed Merchant Category Codes (MCCs), committed via SHA-256 <code>policyBundleHash</code>.</p>
+    <p>Before signing any payment, <code>assertX402Guardrails</code> enforces five fail-closed checks: (i) positive integer amount, (ii) <code>amountCents ≤ hardCeilingCents</code> with zero 1.2× card buffer, (iii) <code>amountCents ≤ authorizedCapacityCents</code>, (iv) MCC allowlist membership, and (v) unexpired window plus unseen 32-byte nonce.</p>
+
+    <h3>3.2 Real HTTP 402 Handshake (x402 v2)</h3>
+    <p>In <code>cli/serve-demo.ts</code>, approval initiates a genuine two-step protocol exchange:</p>
+    <ol>
+      <li><code>POST /api/x402/challenge</code> returns HTTP status <strong><code>402 Payment Required</code></strong> alongside a base64-encoded <code>PAYMENT-REQUIRED</code> header declaring <code>x402Version: 2</code>, <code>scheme: "exact"</code>, CAIP-2 network <code>eip155:10143</code>, Monad USDC asset, recipient, and exact micro-USDC amount (1¢ = 10,000 µUSDC).</li>
+      <li><code>POST /api/x402/settle</code> signs an EIP-712 typed-data <strong>EIP-3009</strong> <code>TransferWithAuthorization</code> message [3], verifies exact amount, recipient, validity bounds, signature format, and nonce uniqueness via the facilitator, and settles idempotently.</li>
+    </ol>
+
+    <h3>3.3 Refactored <code>CashbackCreditVault.sol</code> v2</h3>
+    <p>We removed all Rain state (<code>consumedRainIntents</code>, <code>consumeForRain</code>, <code>RainCreditConsumed</code>) and redesigned the vault with <code>nonReentrant</code> guards and checked ERC-20 wrappers supporting two pure-crypto redemption paths after a merchant settles a 60/40 incentive split:</p>
+    <ul>
+      <li><code>claimCashback(recipient, amount, payoutIntentHash)</code>: Allows users to withdraw confirmed USDC cashback directly to any Monad wallet without an operator custodian.</li>
+      <li><code>applyCreditToX402(user, amount, x402IntentHash)</code>: Single-use consumption of escrowed cashback credit toward a subsequent x402 checkout order.</li>
+    </ul>
+
+    <h3>3.4 Receipts, ERC-8004, &amp; Delegated Capacity</h3>
+    <p>Each lifecycle transition (<code>AUTHORIZED → SETTLED → REFUNDED | RECONCILIATION_REQUIRED</code>) emits a canonical, SHA-256 hash-chained receipt revision whose strict Zod schema rejects unknown PII fields. <code>ReputationIndexer</code> computes objective basis-point rates (settlement rate, refund rate, violations, counterparties) without double-counting prior revisions. These metrics drive deterministic delegated authority tiers (<code>$100 / $250 / $500</code>) with automatic refund penalties and reconciliation freezes, and publish privacy-safe feedback URIs to <strong>ERC-8004</strong> [4] (<code>agentId #1810</code> on Monad Testnet).</p>
+
+    <h2>4. Implementation &amp; Evaluation</h2>
+    <p>QuickShop is built in TypeScript (Node 22, <code>viem</code>, <code>zod</code>) and Solidity (<code>solc 0.8.39</code>). Three web interfaces demonstrate the architecture: a split-screen buyer/merchant demo (<code>:5176</code>), an 8-stage transaction workspace featuring live Success and Hard Denial traces (<code>:5175</code>), and the ERC-8004 identity viewer (<code>:5173</code>).</p>
+
+    <div class="metrics-strip">
+      <div class="metric-card"><div class="val">99 / 99</div><div class="lbl">Tests Passing</div></div>
+      <div class="metric-card"><div class="val">0</div><div class="lbl">TS Errors</div></div>
+      <div class="metric-card"><div class="val">4,062 B</div><div class="lbl">Vault v2 Bytecode</div></div>
+      <div class="metric-card"><div class="val">0%</div><div class="lbl">Ceiling Padding</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Verification Command</th>
+          <th style="width:50%">Coverage</th>
+          <th style="width:22%">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>npm run typecheck</code></td>
+          <td>Strict TypeScript across all modules</td>
+          <td class="badge-pass">PASS (0 errors)</td>
+        </tr>
+        <tr>
+          <td><code>npm run cashback:compile</code></td>
+          <td><code>CashbackCreditVault.sol</code> v2 (<code>solc 0.8.39</code>)</td>
+          <td class="badge-pass">PASS (4,062 B)</td>
+        </tr>
+        <tr>
+          <td><code>npm run test:unit</code></td>
+          <td>23 suites: x402, UCP, fallback, guardrails, vault, orchestrator, receipts, rep., capacity, security</td>
+          <td class="badge-pass">PASS (78 / 78)</td>
+        </tr>
+        <tr>
+          <td>Vitest Phase 3 Suite</td>
+          <td>5 files: ERC-8004 cards, history, store, UI, CLI</td>
+          <td class="badge-pass">PASS (21 / 21)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Hardening Results:</strong> Server tests verify strict rejection of unknown fields (HTTP <code>400</code>), missing JSON headers (<code>415</code>), oversized payloads (<code>413</code>), path traversal (<code>404</code>), recursive scrubbing of secret fields (<code>privateKey</code>, API tokens), and enforced CSP / <code>nosniff</code> / <code>no-referrer</code> headers. A hard-denial integration test confirms that a <code>$120</code> offer carrying a lucrative <code>$5</code> incentive against a <code>$100</code> budget stops at <code>guardrails</code> with <code>x402</code>, <code>payout</code>, and <code>reputation</code> all <code>blocked</code>.</p>
+
+    <h2>5. Limitations &amp; Future Work</h2>
+    <p><strong>Scope &amp; Honest Limitations:</strong> For safe, reproducible grading without spending live funds, the demo server runs an in-process deterministic facilitator (<code>createLocalX402Facilitator</code>) and simulated merchant attention bids. Refactored <code>CashbackCreditVault.sol</code> v2 is compiled and unit-tested locally; on-chain testnet addresses reflect the inherited baseline registries (<code>CommerceReceiptRegistry</code> <code>0x1671…3b19</code>, <code>AgentCapacityRegistry</code> <code>0xf9a0…e8cd</code>, ERC-8004 <code>#1810</code>). Agent <code>#1810</code>'s previously minted token URI retains its legacy capability tag until refreshed on-chain via <code>setAgentURI</code>.</p>
+    <p><strong>Positioning:</strong> Within the emerging agentic commerce stack, <strong>Shopify UCP</strong> standardizes catalog, inventory, and checkout schemas; <strong>x402 v2</strong> provides native HTTP micropayment settlement; and <strong>ERC-8004</strong> delivers portable identity, reputation, and validation hooks. QuickShop composes all three into a single, incentive-aligned loop without custodial card intermediaries.</p>
+    <p><strong>Future Work:</strong> (1) Enabling live settlement through <code>x402-facilitator.molandak.org</code> on Monad Mainnet; (2) adding ERC-8004 Validation Registry hooks (zkML or TEE attestations) for high-value orders; and (3) supporting optional cross-chain cashback delivery via Circle CCTP.</p>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>R. Fielding, M. Nottingham, and J. Reschke, <em>HTTP Semantics — §15.5.3: 402 Payment Required</em>, IETF RFC 9110, 2022. <a href="https://www.rfc-editor.org/rfc/rfc9110">rfc-editor.org/rfc/rfc9110</a></li>
+      <li>x402 Foundation, <em>x402 Protocol Specification (v2)</em>, GitHub, 2025–2026. <a href="https://github.com/x402-foundation/x402">github.com/x402-foundation/x402</a></li>
+      <li>P. J. Kim, K. Britz, and D. Knott, <em>ERC-3009: Transfer With Authorization</em>, EIPs, 2020. <a href="https://eips.ethereum.org/EIPS/eip-3009">eips.ethereum.org/EIPS/eip-3009</a></li>
+      <li>M. De Rossi, D. Crapis, J. Ellis, and E. Reppel, <em>ERC-8004: Trustless Agents</em>, EIPs, 2025. <a href="https://eips.ethereum.org/EIPS/eip-8004">eips.ethereum.org/EIPS/eip-8004</a></li>
+      <li>Shopify &amp; Google, <em>Universal Commerce Protocol (UCP) &amp; Shop MCP</em>, 2026. <a href="https://shopify.dev/">shopify.dev</a></li>
+      <li>Anthropic / Agentic AI Foundation, <em>Model Context Protocol (MCP) Specification</em>, 2024–2025. <a href="https://modelcontextprotocol.io/">modelcontextprotocol.io</a></li>
+      <li>Monad Labs, <em>Monad Testnet Documentation (Chain ID 10143)</em>, 2025–2026. <a href="https://docs.monad.xyz/">docs.monad.xyz</a></li>
+      <li>N. Mahana, <em>midnightx402 Baseline Repository</em>, GitHub, 2026. <a href="https://github.com/nikhilmahana/midnightx402">github.com/nikhilmahana/midnightx402</a></li>
+    </ol>
+  </div>
+</body>
+</html>

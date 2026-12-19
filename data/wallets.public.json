@@ -1,0 +1,32 @@
+{
+  "network": "monad-testnet",
+  "caip2": "eip155:10143",
+  "createdAt": "2026-08-08T22:04:23.217Z",
+  "wallets": [
+    {
+      "role": "agent",
+      "label": "Wa1 (agent)",
+      "address": "0x74882c29b00c0b427D2f901adA897DcCa850b219"
+    },
+    {
+      "role": "merchant1",
+      "label": "Wm1 (merchant 1)",
+      "address": "0x9997E385078F995E03db9F615035DfBf9192315f"
+    },
+    {
+      "role": "merchant2",
+      "label": "Wm2 (merchant 2)",
+      "address": "0x0726E4e0A21C94DBA2FC509f07f4675817C54FbF"
+    },
+    {
+      "role": "merchant3",
+      "label": "Wm3 (merchant 3)",
+      "address": "0xabaD31FC86F6D1213Db4D2C181E52A5436ecAe8a"
+    },
+    {
+      "role": "merchant4",
+      "label": "Wm4 (merchant 4)",
+      "address": "0x872d2d0435b87dF3f23e5375fA63bAdFD15667e5"
+    }
+  ]
+}

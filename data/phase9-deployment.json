@@ -1,0 +1,13 @@
+{
+  "network": "monad-testnet",
+  "chainId": 10143,
+  "operator": "0xD321df9DAd14b63f93732041d9c752f9E68aaB2D",
+  "commerceReceiptRegistry": {
+    "address": "0x16710d3fc7b8ae28427b76a476641ff367283b19",
+    "deploymentTransaction": "0x343069ce4689f62e7919790209d91a875190ae543a1a56b9d26e8396e438cc6f"
+  },
+  "agentCapacityRegistry": {
+    "address": "0xf9a01c8d1943f4f27307525901332f960477e8cd",
+    "deploymentTransaction": "0x51cb7b4e260cd333fc14d9af3ad8b9b2fcbb9c012d6fcc9ccb08ddfa9f2b6543"
+  }
+}

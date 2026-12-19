@@ -1,0 +1,15 @@
+{
+  "network": "monad-testnet",
+  "agentId": 1810,
+  "commerceEventId": "phase9-live-anchor-v1",
+  "commerceReceiptRegistry": "0x16710d3fc7b8ae28427b76a476641ff367283b19",
+  "receiptTransaction": "0x42a30c241fa694aeaa2baaa024dad3fe24c33b07cb31643843be4841d4a3816c",
+  "receiptHash": "0x8ebdb88782b7c80f3b4dae3b917bbc52aee2d5db7a1726341744d71554666596",
+  "receiptRevision": 1,
+  "agentCapacityRegistry": "0xf9a01c8d1943f4f27307525901332f960477e8cd",
+  "capacityTransaction": "0xf9ade1777e7871a11f2821c740425f16a91b485da082e782730dce2cef7d17df",
+  "capacityRevision": 1,
+  "authorizedCapacityCents": 25000,
+  "perTransactionLimitCents": 15000,
+  "activeAtVerification": true
+}

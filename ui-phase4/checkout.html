@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>x402 Checkout · QuickShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=bid8" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <p class="header-title">QuickShop · Checkout</p>
+        <p class="header-sub">x402 v2 exact settlement</p>
+      </div>
+      <div class="header-right">
+        <a href="/">← Back to discovery</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel checkout-panel">
+        <div class="panel-head">
+          <div class="panel-icon">4</div>
+          <div class="panel-meta">
+            <div class="panel-name">x402 v2 Checkout</div>
+            <div class="panel-sub" id="checkoutSub">Preparing EIP-3009 payment…</div>
+          </div>
+        </div>
+        <div class="form-body" id="checkoutBody">
+          <p class="hint">Signing exact-amount EIP-3009 USDC authorization and settling via x402…</p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const sessionId = params.get("sessionId");
+      const productId = params.get("productId");
+      const body = document.getElementById("checkoutBody");
+      const sub = document.getElementById("checkoutSub");
+
+      function escapeHtml(s) {
+        return String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      async function run() {
+        if (!sessionId || !productId) {
+          sub.textContent = "Missing selection";
+          body.innerHTML = `<p class="hint">No product selected. <a href="/">Discover again</a></p>`;
+          return;
+        }
+
+        try {
+          const res = await fetch("/api/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId, productId }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+          sub.textContent = "x402 purchase settled";
+          body.innerHTML = `
+            <div class="checkout-summary">
+              <div class="modal-row"><span>Item</span><strong>${escapeHtml(data.title)}</strong></div>
+              <div class="modal-row"><span>Exact Price</span><strong>${Number(data.priceUsdc).toFixed(2)} USDC</strong></div>
+              <div class="modal-row"><span>Binding Incentive</span><strong>${Number(data.bidUsdc).toFixed(2)} USDC</strong></div>
+              <div class="modal-row"><span>User Cashback (60%)</span><strong>${(Number(data.userCashbackCents) / 100).toFixed(2)} USDC</strong></div>
+              <div class="modal-row"><span>Net Human Cost</span><strong>${(Number(data.netHumanCostCents) / 100).toFixed(2)} USDC</strong></div>
+              <div class="modal-row"><span>Payment Rail</span><strong>HTTP 402 · x402 v2 (no card)</strong></div>
+              <div class="modal-row"><span>Network</span><strong>${escapeHtml(data.network)}</strong></div>
+              <div class="modal-row"><span>Hard Ceiling</span><strong>${(Number(data.hardCeilingCents) / 100).toFixed(2)} USD (exact)</strong></div>
+              <div class="modal-row"><span>MCC / Expiry</span><strong>${escapeHtml(data.merchantCategoryCode)} · ${escapeHtml(data.expiresAt)}</strong></div>
+              <div class="modal-row"><span>Nonce</span><strong>${escapeHtml(String(data.authorizationNonce).slice(0, 14))}…</strong></div>
+              <div class="modal-row"><span>Settlement Tx</span><strong>${escapeHtml(String(data.settlementTxHash).slice(0, 14))}…</strong></div>
+            </div>
+            <p class="hint">Settled directly in USDC via x402 v2 EIP-3009 TransferWithAuthorization. No virtual card or 1.2x ceiling padding used.</p>
+          `;
+        } catch (err) {
+          sub.textContent = "Checkout failed";
+          body.innerHTML = `
+            <p class="hint" style="color:#9a3412">${escapeHtml(err instanceof Error ? err.message : String(err))}</p>
+            <div class="actions" style="margin-top:12px">
+              <a class="select-btn" href="/">Back</a>
+            </div>
+          `;
+        }
+      }
+
+      run();
+    </script>
+  </body>
+</html>

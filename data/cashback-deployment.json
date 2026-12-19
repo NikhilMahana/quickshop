@@ -1,0 +1,10 @@
+{
+  "network": "monad-testnet",
+  "chainId": 10143,
+  "contract": "CashbackCreditVault",
+  "address": "0x25195a6e7c8d6a112f03057c088e4f390adc3732",
+  "deploymentTransaction": "0x3a211dd1cd9b9e5b450dcd84bc0db7419651f9ca0ca96a19759afe2211143e22",
+  "operator": "0xD321df9DAd14b63f93732041d9c752f9E68aaB2D",
+  "usdc": "0x534b2f3A21130d7a60830c2Df862319e593943A3",
+  "wa1Beneficiary": "0x74882c29b00c0b427D2f901adA897DcCa850b219"
+}

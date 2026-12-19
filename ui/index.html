@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>midnightx402 · Agent Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=acp" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <p class="header-title">midnightx402 · Phase 3</p>
+        <p class="header-sub">ERC-8004 agent identity</p>
+      </div>
+      <div class="header-right" id="network-meta">Loading…</div>
+    </header>
+
+    <main class="wrap">
+      <p class="lede">
+        Wa1 commerce agent and Wm1–Wm4 merchants on Monad testnet.
+        Purchases and merchant incentives settle directly via x402 v2 (EIP-3009 USDC) on Monad Testnet.
+        After settlement validation, the selected merchant pays Wa1 an incentive in Monad USDC.
+        Capabilities live in each agent card, and x402 remains a separate payment rail.
+      </p>
+
+      <div class="layout">
+        <aside class="rail panel">
+          <div class="panel-head">
+            <div class="panel-icon">W</div>
+            <div class="panel-meta">
+              <div class="panel-name">Wallets</div>
+              <div class="panel-sub">select a profile</div>
+            </div>
+          </div>
+          <nav class="wallet-list" id="wallet-rail" aria-label="Wallets"></nav>
+        </aside>
+
+        <section class="detail panel" id="detail">
+          <p class="empty">Select a wallet.</p>
+        </section>
+      </div>
+    </main>
+
+    <script src="/app.js?v=acp" type="module"></script>
+  </body>
+</html>

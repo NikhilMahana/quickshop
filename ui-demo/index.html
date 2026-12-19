@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickShop · Shopify UCP + x402 + ERC-8004</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="phases" id="phases">
+      <div class="phase-step" data-phase="identity"><div class="phase-dot"></div><div class="phase-label">identity</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="intent"><div class="phase-dot"></div><div class="phase-label">intent</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="offers"><div class="phase-dot"></div><div class="phase-label">offers</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="guardrails"><div class="phase-dot"></div><div class="phase-label">guardrails</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="authorization"><div class="phase-dot"></div><div class="phase-label">authorization</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="x402"><div class="phase-dot"></div><div class="phase-label">x402</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="payout"><div class="phase-dot"></div><div class="phase-label">payout</div></div>
+      <div class="phase-connector"></div>
+      <div class="phase-step" data-phase="reputation"><div class="phase-dot"></div><div class="phase-label">reputation</div></div>
+    </div>
+  </header>
+
+  <div class="stage">
+    <!-- LEFT: BUYER AGENT -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-icon">Q</div>
+        <div class="panel-meta">
+          <div class="panel-name">QuickShop Buyer Agent</div>
+          <div class="panel-sub">x402 v2 · ERC-8004 #1810</div>
+        </div>
+        <div class="panel-actions">
+          <div class="pop-wrap" id="profileWrap">
+            <button class="profile-btn" id="profileBtn" title="Agent Profile">A</button>
+            <div class="popover" id="profilePop">
+              <div class="pop-title">AGENT PROFILE</div>
+              <div class="tab-bar" id="profileTabs">
+                <button class="tab-btn active" data-tab="profile-id">ID</button>
+                <button class="tab-btn" data-tab="profile-rank">Rank</button>
+                <button class="tab-btn" data-tab="profile-feedback">Feedback</button>
+                <button class="tab-btn" data-tab="profile-verify">Verify</button>
+              </div>
+              <div class="tab-panel active" id="profile-id">
+                <div class="kv"><span>Agent ID <i class="info" data-tip="On-chain identifier">i</i></span><strong><a href="https://testnet.8004scan.io/agents/monad-testnet/1810" target="_blank" class="ext-link">#1810 ↗</a></strong></div>
+                <div class="kv"><span>Chain <i class="info" data-tip="Settlement network">i</i></span><strong>Monad Testnet</strong></div>
+                <div class="kv"><span>Global ID <i class="info" data-tip="ERC-8004 universal ID">i</i></span><strong>eip155:10143:0x8004…BD9e:1810</strong></div>
+                <div class="kv"><span>Payment Rail</span><strong>HTTP 402 · x402 v2</strong></div>
+                <div class="kv"><span>Agent wallet</span><strong><a href="https://testnet.monadvision.com/address/0x74882c29b00c0b427D2f901adA897DcCa850b219" target="_blank" class="ext-link">0x7488…b219 ↗</a></strong></div>
+              </div>
+              <div class="tab-panel" id="profile-rank">
+                <div class="kv"><span>Rank score</span><strong id="rankScore">0 / 100</strong></div>
+                <div class="kv"><span>Total txns</span><strong id="rankTxns">0</strong></div>
+                <div class="kv"><span>Capacity</span><strong>$500.00 (exact)</strong></div>
+              </div>
+              <div class="tab-panel" id="profile-feedback">
+                <div class="kv"><span>On-chain feedbacks</span><strong id="fbCount">0</strong></div>
+                <div class="kv"><span>Average score</span><strong id="fbAvg">— / 100</strong></div>
+                <div class="kv"><span>Publisher</span><strong>quickshop</strong></div>
+              </div>
+              <div class="tab-panel" id="profile-verify">
+                <div class="kv"><span>ERC-8004</span><strong>registered</strong></div>
+                <div class="kv"><span>Verified</span><strong id="verifyStatus">checking…</strong></div>
+                <div class="kv"><span>8004scan</span><strong><a href="https://testnet.8004scan.io/agents/monad-testnet/1810" target="_blank" class="ext-link">open profile ↗</a></strong></div>
+                <div class="kv"><span>Explorer</span><strong><a href="https://testnet.monadvision.com/address/0x74882c29b00c0b427D2f901adA897DcCa850b219" target="_blank" class="ext-link">monadvision ↗</a></strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="pop-wrap" id="walletWrap">
+            <button class="wallet-btn" id="walletBtn" title="x402 Wallet & Cashback">$</button>
+            <div class="popover" id="walletPop">
+              <div class="tab-bar" id="walletTabs">
+                <button class="tab-btn active" data-tab="wallet-monad"><img src="/monad-logo.png" class="tab-icon" alt=""/> Monad</button>
+                <button class="tab-btn" data-tab="wallet-x402">402 Guardrail</button>
+              </div>
+              <div class="tab-panel active" id="wallet-monad">
+                <div class="pop-title">MONAD TESTNET · BUYER</div>
+                <div class="kv addr-row"><span>Address</span><strong>0x7488…b219 <a href="https://testnet.monadvision.com/address/0x74882c29b00c0b427D2f901adA897DcCa850b219" target="_blank" class="ext-link">↗</a></strong></div>
+                <div class="kv"><span>Agent Rewards</span><strong id="monadUsdc">0.0000 USDC</strong></div>
+                <div class="pop-subtitle">RECENT PAYOUTS (LAST 3)</div>
+                <div class="tx-list" id="monadTxList">
+                  <div class="tx-empty">No transactions yet</div>
+                </div>
+              </div>
+              <div class="tab-panel x402-theme" id="wallet-x402">
+                <div class="pop-title x402-title">X402 GUARDRAIL VAULT</div>
+                <div class="x402-card-mock">
+                  <div class="x402-card-inner">
+                    <div class="x402-card-top">
+                      <span class="x402-badge">HTTP 402 · v2</span>
+                      <span class="x402-net">eip155:10143</span>
+                    </div>
+                    <div class="x402-card-mid">EIP-3009 EXACT CEILING</div>
+                    <div class="x402-meta"><span>NO 1.2× CARD PADDING</span><span>NON-CUSTODIAL</span></div>
+                  </div>
+                </div>
+                <div class="kv"><span>Allowance</span><strong id="x402Balance">$500.00 USDC</strong></div>
+                <div class="kv"><span>Claimable Cashback</span><strong id="x402Cashback">$0.00 USDC</strong></div>
+                <div class="pop-subtitle">RECENT X402 SETTLEMENTS</div>
+                <div class="tx-list" id="x402TxList">
+                  <div class="tx-empty">No settlements yet</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feed" id="feedBuyer"></div>
+    </div>
+
+    <!-- RIGHT: SHOPIFY MERCHANTS -->
+    <div class="panel">
+      <div class="panel-head">
+        <img class="panel-logo" src="/shopify-logo.png" alt="Shopify" />
+        <div class="panel-meta">
+          <div class="panel-name">Shopify UCP Merchants</div>
+          <div class="panel-sub" id="merchantStatus">awaiting search</div>
+        </div>
+        <div class="panel-actions">
+          <div class="pop-wrap" id="sellerWalletWrap">
+            <button class="wallet-btn" id="sellerWalletBtn" title="Merchant Wallet">$</button>
+            <div class="popover pop-left" id="sellerWalletPop">
+              <div class="tab-bar">
+                <button class="tab-btn active" data-tab="seller-monad"><img src="/monad-logo.png" class="tab-icon" alt=""/> Monad</button>
+              </div>
+              <div class="tab-panel active" id="seller-monad">
+                <div class="pop-title">MERCHANT · MONAD</div>
+                <div class="kv addr-row"><span>Address</span><strong>0x9997…315f <a href="https://testnet.monadvision.com/address/0x9997E385078F995E03db9F615035DfBf9192315f" target="_blank" class="ext-link">↗</a></strong></div>
+                <div class="kv"><span>USDC</span><strong id="sellerUsdc">0.0000 USDC</strong></div>
+                <div class="pop-subtitle">RECENT SETTLEMENTS (LAST 3)</div>
+                <div class="tx-list" id="sellerTxList">
+                  <div class="tx-empty">No transactions yet</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feed" id="feedSeller"></div>
+    </div>
+  </div>
+
+  <div class="demo-footer">
+    <form class="input-bar" id="inputForm">
+      <input id="inputField" type="text" placeholder="Find me running shoes under $50…" autocomplete="off" required />
+      <button type="submit" id="inputSend">→</button>
+    </form>
+    <div class="demo-prompts" id="demoPrompts">
+      <span>Try:</span>
+      <button class="prompt-chip" data-q="Find me chocolates under $10">chocolates &lt;$10</button>
+      <button class="prompt-chip" data-q="Buy running shoes under $50">shoes &lt;$50</button>
+      <button class="prompt-chip" data-q="Order a phone charger type C under $20">charger &lt;$20</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
